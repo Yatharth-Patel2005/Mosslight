@@ -1,2 +1,16 @@
-# Mosslight
-A browser adventure across seven islands. Explore villages, hunt for treasures, and unlock a faster sail.
+# Mosslight — The Sailmaker’s Trail
+
+[Play Mosslight](https://yatharth-patel2005.github.io/Mosslight/)
+
+Explore seven islands, visit three villages, and follow the trail from Mira’s workshop to a faster sail. Find all seven lanterns along the way.
+
+| Control | Action |
+| --- | --- |
+| WASD or arrow keys | Move |
+| Hold a spot | Move toward it with touch or a mouse |
+| E | Talk or open a chest |
+| M | Open the map |
+
+Open [index.html](index.html) in a browser to play offline. The map, terrain, and dialogue run in a single HTML file. The game saves position and progress in local storage.
+
+Originally published as part of [OrbitRelay](https://github.com/Yatharth-Patel2005/OrbitRelay).
