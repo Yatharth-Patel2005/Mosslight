@@ -65,6 +65,10 @@ $('map').onclick=toggle;
 $('track').onclick=()=>{tracking=!tracking;stop();save()};
 addEventListener('keydown',e=>{
   if($('talk').open)return;
+  if (e.code === 'Escape' && overview) {
+    toggle();
+    return;
+  }
   if(e.code==='KeyM'&&!e.repeat)toggle();
   if(e.code==='KeyE'&&!e.repeat&&!overview)interact();
   if(e.code.startsWith('Arrow'))e.preventDefault();
@@ -294,7 +298,7 @@ function frame(now){
   if(action)write('act',action.label+' · E');
   const direction=goal?goal.label+' · '+Math.ceil(distance(...goal.point)/10)+' m':'All seven lights shine. The wind sail is yours!';
   write('note',!overview&&now<until?message:direction);
-  write('help',overview?'Red is you · Gold ring is your destination':w<600?'Hold a spot to move · Tap Map to scout':'WASD / arrows or hold to move · M for map · E to interact');
+  write('help',overview?'Red is you · Gold ring is your destination · Esc to close':w<600?'Hold a spot to move · Tap Map to scout':'WASD / arrows or hold to move · M for map · E to interact');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
