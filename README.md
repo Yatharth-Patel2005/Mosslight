@@ -1,5 +1,7 @@
 # Mosslight — The Sailmaker’s Trail
 
+**Map guide** · The red dot marks your position. The gold ring marks your destination. Switch between Lanterns and Quest to change the route. Collect all three treasures to unlock the wind sail.
+
 [Play Mosslight](https://yatharth-patel2005.github.io/Mosslight/)
 
 [![Mosslight island map](https://github.com/user-attachments/assets/4d11762e-ff0a-464c-8333-e64164efe9d2)](https://yatharth-patel2005.github.io/Mosslight/)
