@@ -28,6 +28,10 @@ function tone(note, start, duration, volume, shape) {
   osc.stop(start + duration + 0.02);
 }
 function schedule() {
+  // Skip missed beats when the browser resumes a throttled background tab.
+  if (nextBeat < context.currentTime - 0.48) {
+    nextBeat = context.currentTime + 0.06;
+  }
   while (nextBeat < context.currentTime + 0.14) {
     tone(tune[beat % tune.length], nextBeat, 0.6, 0.05, 'sine');
     if (beat % 4 === 0) tone(roots[beat / 4 % 4], nextBeat, 1.9, 0.045, 'triangle');
