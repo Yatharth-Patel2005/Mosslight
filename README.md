@@ -2,6 +2,8 @@
 
 [Play Mosslight](https://yatharth-patel2005.github.io/Mosslight/)
 
+[![Mosslight island map](https://github.com/user-attachments/assets/4d11762e-ff0a-464c-8333-e64164efe9d2)](https://yatharth-patel2005.github.io/Mosslight/)
+
 Explore seven islands, visit three villages, and follow the trail from Mira’s workshop to a faster sail. Find all seven lanterns along the way.
 
 | Control | Action |
