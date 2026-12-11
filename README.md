@@ -18,3 +18,7 @@ Explore seven islands, visit three villages, and follow the trail from Mira’s 
 Open [index.html](index.html) in a browser to play offline. The map, terrain, and dialogue run in a single HTML file. The game saves position and progress in local storage.
 
 Originally published as part of [OrbitRelay](https://github.com/Yatharth-Patel2005/OrbitRelay).
+
+## Preview locally
+
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root. Open [the game](http://localhost:8000/) or [Night Arcade](http://localhost:8000/arcade/).
