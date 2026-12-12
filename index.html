@@ -64,7 +64,7 @@ function toggle(){overview=!overview;stop();$('map').textContent=overview?'Back'
 $('map').onclick=toggle;
 $('track').onclick=()=>{tracking=!tracking;stop();save()};
 addEventListener('keydown',e=>{
-  if($('talk').open)return;
+  if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || $('talk').open)return;
   if (e.code === 'Escape' && overview) {
     toggle();
     return;
