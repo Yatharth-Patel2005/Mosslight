@@ -59,7 +59,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();sav
 function resize(){canvas.width=innerWidth;canvas.height=canvas.clientHeight}
 resize();addEventListener('resize',resize);
 const keys=new Set();
-function stop(){target=null;keys.clear()}
+let steeringPointer=null;
+function stopSteering(){target=null;steeringPointer=null}
+function stop(){stopSteering();keys.clear()}
 function toggle(){overview=!overview;stop();$('map').textContent=overview?'Back':'Map'}
 $('map').onclick=toggle;
 $('track').onclick=()=>{tracking=!tracking;stop();save()};
@@ -77,9 +79,19 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',stop);
 function aim(e){target=[e.clientX-canvas.width/2,e.clientY-canvas.height/2]}
-canvas.onpointerdown=e=>{if(overview){toggle();return}canvas.setPointerCapture(e.pointerId);aim(e)};
-canvas.onpointermove=e=>{if(target)aim(e)};
-canvas.onpointerup=canvas.onpointercancel=()=>target=null;
+canvas.onpointerdown=e=>{
+  if(e.button!==0 || !e.isPrimary || steeringPointer!==null)return;
+  if(overview){toggle();return}
+  canvas.setPointerCapture(e.pointerId);
+  steeringPointer=e.pointerId;
+  aim(e);
+};
+canvas.onpointermove=e=>{
+  if(e.pointerId===steeringPointer)aim(e);
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(e.pointerId===steeringPointer)stopSteering();
+};
 const land=document.createElement('canvas');land.width=land.height=3200;
 const g=land.getContext('2d');g.translate(1600,1600);
 let seed=721;
