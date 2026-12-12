@@ -56,15 +56,17 @@ function save(){
 }
 addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();save()}});
-function resize(){canvas.width=innerWidth;canvas.height=canvas.clientHeight}
+let mapDirty=true;
+canvas.addEventListener('contextrestored',()=>{mapDirty=true});
+function resize(){canvas.width=innerWidth;canvas.height=canvas.clientHeight;mapDirty=true}
 resize();addEventListener('resize',resize);
 const keys=new Set();
 let steeringPointer=null;
 function stopSteering(){target=null;steeringPointer=null}
 function stop(){stopSteering();keys.clear()}
-function toggle(){overview=!overview;stop();$('map').textContent=overview?'Back':'Map'}
+function toggle(){overview=!overview;mapDirty=true;stop();$('map').textContent=overview?'Back':'Map'}
 $('map').onclick=toggle;
-$('track').onclick=()=>{tracking=!tracking;stop();save()};
+$('track').onclick=()=>{tracking=!tracking;mapDirty=true;stop();save()};
 addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || $('talk').open)return;
   if (e.code === 'Escape' && overview) {
@@ -291,6 +293,11 @@ function paintWorld(w,h,goal,dark){
 function write(id,text){if($(id).textContent!==text)$(id).textContent=text}
 function frame(now){
   const dt=Math.min(.05,(now-clock)/1000);clock=now;
+  // The overview is static until the route, view or canvas size changes.
+  if(overview&&!mapDirty){
+    requestAnimationFrame(frame);
+    return;
+  }
   if(!overview&&!$('talk').open){
     elapsed+=dt;move(dt);
     sites.forEach(([a,b,name],i)=>{
@@ -302,7 +309,10 @@ function frame(now){
   const phase=dark>.85?'☾ Night':dark<.1?'☀ Day':day<.5?'Dusk':'Dawn';
   const w=canvas.width,h=canvas.height,goal=objective();
   ctx.fillStyle='#143945';ctx.fillRect(0,0,w,h);
-  if(overview)paintMap(w,h,goal);else paintWorld(w,h,goal,dark);
+  if(overview){
+    paintMap(w,h,goal);
+    mapDirty=false;
+  }else paintWorld(w,h,goal,dark);
   write('phase',phase);write('score',found.size+'/7 lanterns · '+stage+'/3 treasures');
   $('track').hidden=stage===3||found.size===7;
   write('track',tracking?'Lanterns':'Quest');
